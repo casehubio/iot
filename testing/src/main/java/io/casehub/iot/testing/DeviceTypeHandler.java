@@ -3,16 +3,22 @@ package io.casehub.iot.testing;
 import com.fasterxml.jackson.databind.JsonNode;
 import io.casehub.iot.api.DeviceClass;
 import io.casehub.iot.api.DeviceEntity;
+import io.casehub.platform.api.handler.Handler;
 
 import java.time.Instant;
 
-public interface DeviceTypeHandler {
+public interface DeviceTypeHandler extends Handler<DeviceTypeContext, DeviceEntity> {
 
     String typeName();
 
     DeviceClass deviceClass();
 
     DeviceEntity fromYaml(JsonNode node, DeviceFixtureDefaults defaults);
+
+    @Override
+    default DeviceEntity handle(DeviceTypeContext context) {
+        return fromYaml(context.node(), context.defaults());
+    }
 
     static <B extends DeviceEntity.Builder<?, B>> B applyCommonFields(
             B builder, JsonNode node, DeviceFixtureDefaults defaults, DeviceClass deviceClass) {
