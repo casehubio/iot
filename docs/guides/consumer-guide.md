@@ -4,7 +4,7 @@
 
 **GitHub:** [casehubio/iot](https://github.com/casehubio/iot)
 **Tier:** Foundation (consumed by application-tier repos)
-**Version:** 0.2-SNAPSHOT
+**Version:** 0.4-SNAPSHOT
 **GroupId:** `io.casehub`
 
 ---
