@@ -50,13 +50,14 @@ CI syncs local guides into parent's copies automatically.
 ## Project Type
 
 **Type:** java
+**Stack:** Java 21 (on Java 26 JVM), Quarkus 3.39.3
 
 ---
 
 ## Work Tracking
 
 **Issue tracking:** enabled
-**Repository:** 
+**Repository:** casehubio/iot
 
 All commits reference an issue — `Refs #N` or `Closes #N`. Before implementation,
 check for an active issue. If none, run issue-workflow Phase 1 first.
@@ -76,12 +77,28 @@ check for an active issue. If none, run issue-workflow Phase 1 first.
 
 ---
 
+## Documentation Index
+
+| Topic | Document | Section |
+|-------|----------|---------|
+| DeviceProvider SPI & provider architecture | `docs/guides/contributor-guide.md` | §Provider Architecture |
+| Bridge architecture (local + cloud) | `docs/guides/contributor-guide.md` | §Bridge Architecture |
+| Webapp architecture (REST, ganglia, CBR, triage) | `docs/guides/contributor-guide.md` | §Webapp Architecture |
+| Desired state architecture | `docs/guides/contributor-guide.md` | §Desired State Architecture |
+| Testing infrastructure (mocks, fixtures) | `docs/guides/contributor-guide.md` | §Testing Infrastructure |
+| Device class hierarchy & types | `docs/guides/consumer-guide.md` | §Device Class Hierarchy |
+| DeviceRegistry SPI | `docs/guides/consumer-guide.md` | §DeviceRegistry SPI |
+| Scenario orchestration (playbook steps) | `docs/guides/consumer-guide.md` | §Scenario Orchestration |
+| MCP tools & KPI endpoints | `docs/guides/consumer-guide.md` | §MCP Tools |
+| Configuration (tenancy, HA, OpenHAB) | `docs/guides/consumer-guide.md` | §Configuration |
+
+---
+
 ## Build & Test
 
 ```bash
 mvn --batch-mode install                       # build all modules
 mvn --batch-mode deploy -DskipTests            # CI only
-cd webapp/src/main/webapp && yarn test          # frontend tests
 ```
 
 **GitHub Packages:** `server-id: github` at `https://maven.pkg.github.com/casehubio/*`
@@ -95,7 +112,6 @@ cd webapp/src/main/webapp && yarn test          # frontend tests
 Consumes casehub-pages and casehub-mosaic via Maven SNAPSHOT artifacts (WebJar pattern).
 Do not use npm `file:` references for cross-repo dependencies — they break in CI.
 
----
 
 ---
 
@@ -108,7 +124,6 @@ Do not use npm `file:` references for cross-repo dependencies — they break in 
 - Provider activation: `@LookupIfProperty` — disabled providers invisible to `Instance<DeviceProvider>`.
 - All provider config properties must be `Optional<String>` to prevent SmallRye startup validation failure.
 
----
 
 ---
 

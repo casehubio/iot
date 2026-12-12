@@ -1,15 +1,19 @@
 name: casehub-iot
+repo_key: iot
+github: casehubio/iot
 work_tracking: true
+stack: Java 21 (on Java 26 JVM), Quarkus 3.39.3
+project_type: java
 routing:
 - artifact: adr
   destination: project
-  notes: '`docs/adr/`'
+  notes: "`docs/adr/`"
 - artifact: specs
   destination: project
-  notes: '`docs/specs/`'
+  notes: "`docs/specs/`"
 - artifact: blog
   destination: project
-  notes: '`docs/blog/` — promoted at work end'
+  notes: "`docs/blog/` — promoted at work end"
 - artifact: plans
   destination: workspace
   notes: stay permanently
@@ -18,35 +22,53 @@ routing:
   notes: stay permanently
 - artifact: handover
   destination: workspace
+documentation_index:
+- topic: DeviceProvider SPI & provider architecture
+  document: docs/guides/contributor-guide.md
+  section: §Provider Architecture
+- topic: Bridge architecture (local + cloud)
+  document: docs/guides/contributor-guide.md
+  section: §Bridge Architecture
+- topic: Webapp architecture (REST, ganglia, CBR, triage)
+  document: docs/guides/contributor-guide.md
+  section: §Webapp Architecture
+- topic: Desired state architecture
+  document: docs/guides/contributor-guide.md
+  section: §Desired State Architecture
+- topic: Testing infrastructure (mocks, fixtures)
+  document: docs/guides/contributor-guide.md
+  section: §Testing Infrastructure
+- topic: Device class hierarchy & types
+  document: docs/guides/consumer-guide.md
+  section: §Device Class Hierarchy
+- topic: DeviceRegistry SPI
+  document: docs/guides/consumer-guide.md
+  section: §DeviceRegistry SPI
+- topic: Scenario orchestration (playbook steps)
+  document: docs/guides/consumer-guide.md
+  section: §Scenario Orchestration
+- topic: MCP tools & KPI endpoints
+  document: docs/guides/consumer-guide.md
+  section: §MCP Tools
+- topic: Configuration (tenancy, HA, OpenHAB)
+  document: docs/guides/consumer-guide.md
+  section: §Configuration
 build:
   commands:
-  - 'mvn --batch-mode install                       # build all modules'
-  - 'mvn --batch-mode deploy -DskipTests            # CI only'
-  - 'cd webapp/src/main/webapp && yarn test          # frontend tests'
+  - "mvn --batch-mode install                       # build all modules"
+  - "mvn --batch-mode deploy -DskipTests            # CI only"
   notes:
-  - '**GitHub Packages:** `server-id: github` at `https://maven.pkg.github.com/casehubio/*`'
+  - "**GitHub Packages:** `server-id: github` at `https://maven.pkg.github.com/casehubio/*`"
 repo_sections:
 - title: Frontend Dependencies
-  content: 'Consumes casehub-pages and casehub-mosaic via Maven SNAPSHOT artifacts (WebJar pattern).
-
+  content: |
+    Consumes casehub-pages and casehub-mosaic via Maven SNAPSHOT artifacts (WebJar pattern).
     Do not use npm `file:` references for cross-repo dependencies — they break in CI.
-
-
-    ---'
 - title: Key Rules
-  content: '- All SPIs are **blocking** — designed for virtual threads per ADR-0005. No `Uni<>` return types.
-
+  content: |
+    - All SPIs are **blocking** — designed for virtual threads per ADR-0005. No `Uni<>` return types.
     - `casehub-iot-api` is a **public API surface** — semver discipline.
-
     - Device class vocabulary aligned with the Matter Device Type Library.
-
     - `iot-testing` is **test scope only** — never compile or runtime for downstream consumers.
-
     - Provider activation: `@LookupIfProperty` — disabled providers invisible to `Instance<DeviceProvider>`.
-
     - All provider config properties must be `Optional<String>` to prevent SmallRye startup validation failure.
-
-
-    ---'
-repo_key: iot
-project_type: java
