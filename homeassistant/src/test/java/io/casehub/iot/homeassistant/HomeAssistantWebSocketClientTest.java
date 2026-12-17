@@ -268,28 +268,28 @@ class HomeAssistantWebSocketClientTest {
         }
 
         public boolean awaitStatus(ProviderStatus status, long timeout, TimeUnit unit) throws InterruptedException {
-            // Check if already received
             if (statusEvents.stream().anyMatch(e -> e.currentStatus() == status)) {
                 return true;
             }
-            statusLatch = new CountDownLatch(1);
             awaitedStatus = status;
-            // Double-check after setting latch (race window)
+            CountDownLatch latch = new CountDownLatch(1);
+            statusLatch = latch;
             if (statusEvents.stream().anyMatch(e -> e.currentStatus() == status)) {
                 return true;
             }
-            return statusLatch.await(timeout, unit);
+            return latch.await(timeout, unit);
         }
 
         public boolean awaitStateChange(long timeout, TimeUnit unit) throws InterruptedException {
             if (!stateChangeEvents.isEmpty()) {
                 return true;
             }
-            stateChangeLatch = new CountDownLatch(1);
+            CountDownLatch latch = new CountDownLatch(1);
+            stateChangeLatch = latch;
             if (!stateChangeEvents.isEmpty()) {
                 return true;
             }
-            return stateChangeLatch.await(timeout, unit);
+            return latch.await(timeout, unit);
         }
 
         public StateChangeEvent lastStateChange() {
